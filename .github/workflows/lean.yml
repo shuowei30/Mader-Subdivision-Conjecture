@@ -1,0 +1,38 @@
+name: Lean
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build Mader
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          auto-config: false
+          build: true
+          use-mathlib-cache: true
+
+      - name: Check the axioms of Mader.main
+        shell: bash
+        run: |
+          lake env lean --stdin <<'LEAN'
+          import Mader
+          #print axioms Mader.main
+          run_cmd do
+            let allowed := [``propext, ``Classical.choice, ``Quot.sound]
+            for ax in ← Lean.collectAxioms ``Mader.main do
+              unless allowed.contains ax do
+                throwError "Unexpected axiom: {ax}"
+          LEAN
