@@ -2,13 +2,13 @@
 
 [![Lean](https://github.com/shuowei30/Mader-Subdivision-Conjecture/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/shuowei30/Mader-Subdivision-Conjecture/actions/workflows/lean.yml)
 
-This repository formalizes the following bound in Lean 4.
+This repository contains the Lean 4 formalization of Theorem 1.2 in [*A Proof of Mader's Subdivision Conjecture*](https://arxiv.org/abs/2612.22664), by Yufei Chang, Yangyang Cheng, Zhilan Wang, and Shuo Wei.
 
-**Theorem 1.2.** Let $k$ be a positive integer. Every finite nonempty loopless digraph $D$ with $\delta^+(D) \geq 27k^4$ contains a subdivision of the transitive tournament on $k$ vertices.
+**Theorem 1.2.** For every positive integer $k$, every finite nonempty loopless digraph with minimum outdegree at least $27k^4$ contains a subdivision of the transitive tournament on $k$ vertices. Opposite arcs are allowed in the host digraph.
 
-In [`Mader.main`](Mader.lean#L1755-L1775), [`MinOut D d`](Mader.lean#L45-L46) means that each vertex has at least $d$ distinct out-neighbors.
-The conclusion [`HasTT D k`](Mader.lean#L37-L43) gives $k$ distinct branch vertices in order and a directed path from each earlier vertex to each later one.
-The path interiors are pairwise disjoint and avoid all branch vertices.
+The theorem is formalized as [`Mader.main`](https://github.com/shuowei30/Mader-Subdivision-Conjecture/blob/2c995c0/Mader.lean#L1667-L1687). The definitions of [`HasTT` and `MinOut`](https://github.com/shuowei30/Mader-Subdivision-Conjecture/blob/2c995c0/Mader.lean#L34-L43) specify the subdivision and the minimum outdegree condition. The subdivision paths have pairwise disjoint interiors and avoid all branch vertices internally.
+
+The [GitHub Actions run for this commit](https://github.com/shuowei30/Mader-Subdivision-Conjecture/actions/runs/49294527424) built the project and checked the axiom dependencies of `Mader.main`.
 
 ## Proof
 
